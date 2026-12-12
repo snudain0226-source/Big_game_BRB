@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRB - 또 다른 나 | 2050 실사 추리 빅게임</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12151F;--ink2:#1C2233;--paper:#ECEEF1;--paper2:#DFE3E9;--card:#FAFBFC;--text:#1A1D26;--muted:#566070;--red:#B3202F;--slate:#C7D0DE;
+--fd:"Hahmlet","Noto Serif KR","Batang",serif;--fb:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:17px;background:var(--ink);color:var(--text);font-family:var(--fb);line-height:1.8;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{overflow-x:hidden}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0%;z-index:999}
+section{padding:clamp(72px,11vw,136px) 20px;display:flex;flex-direction:column;align-items:center}
+.wrap{max-width:720px;width:100%}
+h3,h4{font-family:var(--fd);line-height:1.35}
+.label{display:block;color:var(--red);font-size:.95rem;font-weight:600;margin-bottom:14px}
+h3.sec-title{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:800;margin-bottom:32px;letter-spacing:-.01em}
+.hint{text-align:center;color:#3A4556;font-size:1rem;margin:-12px 0 32px}
+
+/* 1. 히어로: 둘로 갈라진 화면 */
+.hero{min-height:100vh;justify-content:center;text-align:center;background:linear-gradient(90deg,#E6E9EE 50%,#12151F 50%)}
+.hero .wrap{mix-blend-mode:difference;color:#fff}
+.logo-box{display:inline-flex;align-items:flex-start;justify-content:center;font-family:var(--fd);font-size:clamp(84px,24vw,190px);font-weight:800;letter-spacing:.04em;line-height:1;margin-bottom:.2em}
+.b-wrap{display:flex;flex-direction:column;align-items:center}
+.mirror{display:inline-block;transform:scaleX(-1)}
+.normal-b{color:#7a7a7a}
+.silhouette{font-size:.25em;display:inline-block;transform:rotate(180deg);margin-top:-.1em;filter:grayscale(100%) brightness(200%)}
+.silhouette.dim{opacity:.45}
+.sub-title{font-family:var(--fd);font-size:clamp(1.2rem,3.5vw,1.7rem);letter-spacing:.3em;font-weight:700}
+.scroll-msg{margin-top:64px;font-size:.9rem;letter-spacing:.08em}
+
+/* 2. 기획의도 */
+.s-intent{background:var(--paper)}
+.intent{max-width:680px}
+.intent .label{font-family:var(--fd);color:var(--text);font-size:clamp(1.9rem,5.5vw,3rem);font-weight:800;margin-bottom:36px}
+.intent p{font-size:1.1rem;line-height:1.95;margin-bottom:24px;word-break:keep-all;color:#2B303D}
+.intent p.point{font-family:var(--fd);font-size:clamp(1.3rem,3.6vw,1.6rem);line-height:1.6;font-weight:700;color:var(--red);margin:44px 0}
+
+/* 3. 소환장 */
+.s-summons{background:var(--ink2)}
+.parchment{background:#F3E7CE;color:#23170E;font-family:var(--fd);padding:52px 28px;border-radius:6px;border:3px solid #8c6d46;box-shadow:0 24px 60px rgba(0,0,0,.55);text-align:center}
+.parchment h2{font-size:clamp(1.5rem,4.5vw,1.9rem);font-weight:800;margin-bottom:10px;color:#1a1008}
+.ornament{color:#7c5832;margin-bottom:26px;letter-spacing:8px}
+.parchment p{font-size:1.04rem;line-height:1.9;margin-bottom:18px;word-break:keep-all}
+.parchment .strong-line{font-weight:800;color:#5c1414;font-size:1.25rem;margin:28px 0}
+.seal{width:56px;height:56px;background:#881313;color:#fca5a5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:26px auto 0;font-weight:700;font-size:.85rem;border:2px dashed rgba(255,255,255,.3)}
+
+/* 4. 게임 개요 */
+.s-over{background:var(--card)}
+.s-over .wrap{max-width:780px}
+.box{background:var(--paper);border-radius:14px;padding:28px;margin-bottom:44px}
+.box h4{color:var(--red);font-size:1.15rem;margin-bottom:8px}
+.box p{word-break:keep-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-bottom:56px}
+.card small{color:var(--muted);display:block;font-size:.9rem}
+.card strong{font-family:var(--fd);font-size:1.9rem;font-weight:800;display:block;line-height:1.35;margin:2px 0 6px}
+.card span{font-size:.95rem;color:var(--muted);display:block;line-height:1.6}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:64px}
+.role{background:var(--paper2);border-radius:14px;padding:26px}
+.role.red{background:var(--ink);color:#E8EBF0}
+.role h4{font-size:1.25rem;margin:6px 0 8px}
+.role p{font-size:.98rem;word-break:keep-all}
+.badge{display:inline-block;font-size:.82rem;font-weight:600;padding:3px 12px;border-radius:12px;background:#fff;color:#1d3a8a}
+.role.red .badge{background:var(--red);color:#fff}
+.step{display:grid;grid-template-columns:150px 1fr;gap:4px 28px;margin-bottom:36px}
+.step b{grid-row:1/3;font-family:var(--fd);color:var(--red);font-size:.98rem;line-height:1.5;padding-top:.25rem}
+.step h4,.step p{grid-column:2}
+.step h4{font-size:1.25rem}
+.step p{font-size:1rem;color:#3A4152;word-break:keep-all}
+@media(max-width:600px){.step{grid-template-columns:1fr}.step b{grid-row:auto}.step h4,.step p{grid-column:1}}
+
+/* 5. X 아카이브 */
+.s-x{background:var(--slate)}
+.s-x .label{text-align:center}
+.phone{width:100%;max-width:420px;height:720px;margin:0 auto;background:#000;color:#e7e9ea;border-radius:34px;border:6px solid #2f3336;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 28px 56px rgba(20,30,50,.4);line-height:1.5;font-family:var(--fb)}
+.tabs{display:flex;background:#16181c;border-bottom:1px solid #2f3336;padding:8px 6px;gap:4px}
+.tab{flex:1;background:none;border:0;color:#8b98a5;font:700 12.5px var(--fb);padding:9px 2px;border-radius:14px;cursor:pointer}
+.tab.on{background:#1d9bf0;color:#fff}
+.top{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid #2f3336;min-height:48px}
+.back{background:none;border:0;color:#e7e9ea;font-size:20px;cursor:pointer;padding:2px 6px}
+.top b{font-size:16px}
+.top small{display:block;color:#8b98a5;font-size:12.5px}
+.view{flex:1;overflow-y:auto}
+.banner{height:85px}
+.pi{padding:12px 16px;border-bottom:1px solid #2f3336}
+.av{width:60px;height:60px;border-radius:50%;border:3px solid #000;background:#2f3336;display:flex;align-items:center;justify-content:center;font-size:24px;margin-top:-40px;margin-bottom:6px}
+.nm{font-size:18px;font-weight:800}
+.v{color:#1d9bf0;font-size:14px}
+.hd{font-size:13.5px;color:#8b98a5;margin-bottom:6px}
+.bio{font-size:14.5px;margin-bottom:8px}
+.st{font-size:13.5px;color:#8b98a5;display:flex;gap:14px}
+.st span{cursor:pointer}
+.st b{color:#e7e9ea}
+.tw{padding:14px;border-bottom:1px solid #2f3336;display:flex;gap:10px}
+.ta{width:40px;height:40px;border-radius:50%;background:#2f3336;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;cursor:pointer}
+.tb{flex:1;min-width:0}
+.th{display:flex;gap:6px;font-size:14.5px;margin-bottom:4px;flex-wrap:wrap;align-items:center}
+.th .n{font-weight:700;cursor:pointer}
+.th .m{color:#8b98a5;font-size:12.5px}
+.tt{font-size:15px;white-space:pre-line;margin-bottom:8px;word-break:break-word}
+a.mn{color:#1d9bf0;cursor:pointer;text-decoration:none}
+.loc{display:inline-block;font-size:12.5px;color:#4db3f5;background:rgba(29,155,240,.14);padding:3px 9px;border-radius:10px;margin-bottom:8px}
+.media{border:1px solid #2f3336;border-radius:12px;padding:11px;background:#16181c;margin-bottom:8px;font-size:13.5px;color:#d3dae2}
+.media.alert{border-color:#f4212e;background:rgba(244,33,46,.12);color:#fca5a5}
+.act{display:flex;justify-content:space-between;color:#8b98a5;font-size:12.5px;max-width:280px}
+.ur{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #2f3336;cursor:pointer;align-items:center}
+.sys{padding:10px 14px;border-bottom:1px solid #2f3336;font-size:13.5px;color:#a8b0bb;background:#0d1117}
+.rep{margin-top:8px;padding:9px 11px;border-left:2px solid #1d9bf0;background:#16181c;border-radius:6px;font-size:13.5px}
+.note{padding:16px;color:#8b98a5;font-size:13px;text-align:center}
+
+/* 6. 심문·투표 */
+.s-court{background:var(--ink);color:#E8EBF0}
+.s-court .label{text-align:center;color:#FF8F96}
+.s-court .sec-title{color:#fff;text-align:center}
+.court-box{width:100%;max-width:520px;margin:0 auto;background:var(--card);color:var(--text);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.court-head{padding:16px 20px;background:#fff;border-bottom:1px solid var(--paper2);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.court-head strong{font-family:var(--fd);font-size:1.1rem}
+.token-pill{background:#FCECEE;border:1px solid var(--red);color:var(--red);padding:4px 12px;border-radius:16px;font-size:.88rem;font-weight:600;white-space:nowrap}
+.target-row{display:flex;gap:10px;padding:14px 16px;background:var(--card)}
+.t-btn{flex:1;padding:12px;border-radius:10px;border:1px solid #CCD3DE;background:#fff;color:var(--muted);cursor:pointer;text-align:left;font-family:var(--fb);font-size:.95rem;line-height:1.5}
+.t-btn small{display:block;font-size:.82rem}
+.t-btn.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.chat-box{height:280px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.msg{max-width:84%;padding:10px 14px;border-radius:14px;font-size:.98rem;line-height:1.6;word-break:keep-all}
+.msg.sys{align-self:center;background:var(--paper2);color:var(--muted);font-size:.86rem;max-width:95%;text-align:center}
+.msg.me{align-self:flex-end;background:var(--red);color:#fff}
+.msg.bot{align-self:flex-start;background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(20,30,50,.12)}
+.in-row{display:flex;gap:8px;padding:12px;background:#fff}
+.in-row input{flex:1;min-width:0;background:var(--card);border:1px solid #C5CCD8;border-radius:10px;padding:11px 12px;color:var(--text);font:16px var(--fb)}
+.in-row button{background:var(--red);color:#fff;border:none;border-radius:10px;padding:0 20px;font:600 1rem var(--fb);cursor:pointer}
+.in-row button:disabled{background:#D5DAE2;color:#7B8494;cursor:not-allowed}
+.vote-area{padding:24px 18px 20px;background:#fff;border-top:1px solid var(--paper2)}
+.vote-title{font-size:1.15rem;margin-bottom:14px}
+.v-card{background:var(--paper);border:2px solid transparent;border-radius:12px;padding:16px;margin-bottom:10px;cursor:pointer}
+.v-card:hover{background:var(--paper2)}
+.v-card.sel{border-color:var(--red);background:#FBE9EB}
+.v-submit{width:100%;padding:15px;background:var(--red);color:#fff;border:none;border-radius:10px;font:700 1.05rem var(--fb);cursor:pointer;margin-top:8px}
+.v-submit:disabled{background:#D5DAE2;color:#7B8494;cursor:not-allowed}
+.receipt{display:none;margin-top:16px;background:#F3E7CE;color:#23170E;padding:20px;border-radius:8px;border:2px solid #8c6d46;text-align:center;font-family:var(--fd)}
+/* 7. 상세 기획서 */
+.s-plan{background:var(--paper)}
+.s-plan .wrap{max-width:860px}
+.lead{font-size:1.05rem;color:#2B303D;margin:0 0 20px;word-break:keep-all}
+.pl-h{font-family:var(--fd);font-size:1.5rem;font-weight:800;margin:72px 0 20px}
+.pl-h:first-of-type{margin-top:40px}
+.pl{padding-left:1.1em;margin-bottom:20px}
+.pl li{margin-bottom:10px;word-break:keep-all}
+.tbl-wrap{overflow-x:auto;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:540px}
+th{text-align:left;font-family:var(--fd);font-size:.9rem;color:var(--muted);padding:8px 16px 8px 0}
+td{padding:13px 16px 13px 0;vertical-align:top;border-top:1px solid #CCD3DE;word-break:keep-all}
+td:first-child{font-weight:600;white-space:nowrap}
+.npc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:20px}
+.npc-c{background:#fff;border-radius:14px;padding:26px}
+.npc-c.dark{background:var(--ink);color:#E8EBF0}
+.npc-c h4{font-size:1.3rem;margin-bottom:12px}
+.npc-c dt{font-weight:600;color:var(--red);font-size:.9rem}
+.npc-c.dark dt{color:#FF8F96}
+.npc-c dd{margin-bottom:12px;font-size:.97rem;word-break:keep-all}
+.npc-c dd.say{font-family:var(--fd);line-height:1.75}
+.prof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:20px}
+.prof{background:#fff;border-radius:14px;padding:26px}
+.prof h4{font-size:1.3rem;margin-bottom:2px}
+.prof .tag{display:block;font-size:.88rem;color:var(--muted);margin-bottom:12px}
+.prof p{font-size:.97rem;margin-bottom:12px;word-break:keep-all}
+.prof .clue b{color:var(--red);margin-right:6px}
+.prof.dark{background:var(--ink);color:#E8EBF0;grid-column:1/-1}
+.prof.dark .tag{color:#9AA3B5}
+.prof.dark .clue b{color:#FF8F96}
+.demo-note{max-width:520px;margin:20px auto 0;font-size:.9rem;color:#9AA3B5;text-align:center;word-break:keep-all}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<!-- 1. 로고 섹션 -->
+<section class="hero">
+  <div class="wrap">
+    <div class="logo-box">
+      <div class="b-wrap"><span class="mirror">B</span><span class="silhouette">&#129485;</span></div>
+      <span class="normal-r">R</span>
+      <div class="b-wrap"><span class="normal-b">B</span><span class="silhouette dim">&#129485;</span></div>
+    </div>
+    <div class="sub-title">또 다른 나</div>
+    <div class="scroll-msg">SCROLL DOWN &darr;</div>
+  </div>
+</section>
+
+<!-- 2. 기획의도 -->
+<section class="s-intent">
+  <div class="wrap intent">
+    <span class="label">기획의도</span>
+    <p>AI를 점점 인간처럼 느끼는 시대입니다. 드라마 &lt;블랙 미러&gt;의 에피소드 &lsquo;Be Right Back&rsquo;은 교통사고로 죽은 연인을 AI로 되살리는 이야기를 그립니다. 먼 미래의 SF처럼 보이지만, 이 이야기는 이미 우리 곁에 와 있습니다. 2020년 MBC 다큐멘터리 &lt;너를 만났다&gt;가 세상을 떠난 아이를 VR 속에 구현했듯, 사진과 목소리만으로 고인을 재현하는 기술은 더 이상 낯선 상상이 아닙니다.</p>
+    <p class="point">하지만 헤어진 사람이 다시 돌아온다면 어떨까요? 처음에는 기쁠지 몰라도, 결국 돌아온 존재가 진짜 내 사람이 아니라는 사실을 깨닫게 됩니다. 제대로 이별할 수 없는 시대, 정상적인 이별이 사라진 디스토피아를 관객이 직접 &lsquo;빅게임&rsquo;으로 체험하게 하고 싶었습니다.</p>
+    <p>&lsquo;도플갱어&rsquo;라는 익숙한 공포 소재에 디스토피아적 미래의 상상을 더해, 일상에서 쉽게 느끼기 어려운 호러의 감각을 선사합니다. 나아가 그 미래가 어떤 모습으로 다가올 수 있을지 질문을 던지려 합니다.</p>
+  </div>
+</section>
+
+<!-- 3. 배심원 소환장 -->
+<section class="s-summons">
+  <div class="wrap">
+    <div class="parchment">
+      <h2>초대장: 배심원 소환장</h2>
+      <div class="ornament">&mdash; &#10070; &mdash;</div>
+      <p>서기 2050년.<br>AI와 로봇 기술의 발달로 헤어진 사람을 되살리는 서비스<br><strong>&lsquo;Be Right Back(BRB)&rsquo;</strong>이 유행하고 있습니다.</p>
+      <p>아내 &lsquo;서연&rsquo;은 실종된 남편 <strong>Alex</strong>를 BRB로 되살려 함께 살다가 얼마 전 세상을 떠났습니다. 그런데 서연이 떠난 뒤, 실종됐던 진짜 Alex가 돌아왔습니다.</p>
+      <p>두 사람은 서로가 진짜라고 외치고 있지만, 유일하게 그를 증명해 줄 서연은 이제 없습니다. 진실을 밝혀줄 사람은 아무도 없습니다.</p>
+      <p class="strong-line">당신을 이 사건의 배심원으로 초대합니다.</p>
+      <p>흩어진 단서와 기록을 모아 둘 중 누가 진짜 Alex인지 직접 찾아내십시오.<br>당신의 선택이 곧 진실이 됩니다.</p>
+      <p><strong>2050년, 현장에서 당신을 기다립니다.</strong></p>
+      <div class="seal">BRB</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 게임 개요 및 진행 -->
+<section class="s-over">
+  <div class="wrap">
+    <span class="label">게임 개요 및 진행</span>
+    <h3 class="sec-title">2050년, 두 명의 Alex와 사라진 증인</h3>
+    <div class="box">
+      <h4>사건의 발단</h4>
+      <p>자신이 진짜 Alex라고 주장하는 두 인물이 나타났습니다. 고인의 생전 데이터로 BRB 서비스를 운영하는 <strong>Re:born Lab</strong>의 개입 정황과 아내 서연의 죽음 속에서, 배심원단은 온&middot;오프라인 단서를 수집해 진짜 인간 Alex를 찾아내야 합니다.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><small>참가 인원</small><strong>총 20명</strong><span>조사관 18명 &middot; Re:born 비밀요원 2명</span></div>
+      <div class="card"><small>소요 시간</small><strong>약 2시간</strong><span>오프닝 15 &middot; 조사 70 &middot; 심문 20 &middot; 투표 15분</span></div>
+       <div class="card"><small>운영 인력</small><strong>관리자 5 &middot; NPC 2</strong><span>심문 답변, 웹 운영, 거점 관리</span></div>
+      <div class="card"><small>공간 구성</small><strong>메인홀 + 거점 2곳</strong><span>도보 5~10분 내 레스토랑, 공원(NPC 상주)</span></div>
+    </div>
+
+    <div class="role-grid">
+      <div class="role">
+        <span class="badge">조사관 (18명)</span>
+        <h4>진실을 추적하는 배심원</h4>
+        <p>아래 Alex의 X 계정과 도보 10분 내 현실 공간(레스토랑, 공원)을 오가며 단서를 수집하고, 심문을 통해 실제 Alex를 밝혀냅니다.</p>
+      </div>
+      <div class="role red">
+        <span class="badge">Re:born 비밀요원 (2명)</span>
+        <h4>진실을 은폐하는 방해자</h4>
+        <p>역할카드 안쪽에 적힌 <strong>AI에게 빠진 데이터 2가지와 얻는 장소</strong>를 미리 알고, 조사관들이 그 질문을 못 하게 방해합니다. 비밀 채널로 AI Alex에게 1회 힌트도 보낼 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="step"><b>STEP 01 &middot; 오프닝 (15분)</b><h4>세계관 설명서 수령 및 역할 배정</h4><p>설명서와 질문 토큰 2개를 받고 비밀리에 역할카드를 뽑습니다. 비밀요원은 관리자에게만 역할을 알립니다.</p></div>
+    <div class="step"><b>STEP 02 &middot; 조사 (70분)</b><h4>X 아카이브 탐색 및 실제 거점 이동</h4><p>아래 X 계정의 단서를 참고해 도보 5~10분 내 레스토랑과 공원으로 직접 이동합니다. 각 공간의 라이브 NPC와 대화해 결정적 단서를 수집하세요.</p></div>
+    <div class="step"><b>STEP 03 &middot; 심문 (20분)</b><h4>Alex 1 &middot; Alex 2 실시간 질문</h4><p>맨 아래 심문 창에서 질문 토큰 2개로 두 Alex에게 실시간 메시지를 보냅니다.</p></div>
+    <div class="step"><b>STEP 04 &middot; 토론 및 투표 (15분)</b><h4>단서 공유 및 최종 판결</h4><p>수집한 단서와 질문 답변을 공유하며 토론한 뒤 최종 투표를 진행합니다. 동률이면 Re:born 비밀요원이 승리합니다.</p></div>
+  </div>
+</section>
+
+<!-- 5. X 단서 아카이브 -->
+<section id="x-archive" class="s-x">
+  <div class="wrap">
+    <span class="label" style="text-align:center;">X 단서 아카이브</span>
+    <h3 class="sec-title" style="text-align:center;">두 명의 Alex 기록 추적</h3>
+    <p class="hint">상단 탭과 @멘션, 팔로잉 목록을 터치해 단서를 확인하세요.</p>
+
+    <div class="phone" id="xPhone">
+      <div class="tabs" id="tabs"></div>
+      <div class="top" id="top"></div>
+      <div class="view" id="view"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 실시간 심문 및 최종 투표소 -->
+<section id="vote-court" class="s-court">
+  <div class="wrap">
+    <span class="label" style="text-align:center;">심문 및 최종 투표</span>
+    <h3 class="sec-title" style="text-align:center;">실시간 심문 및 배심원 판결</h3>
+
+    <div class="court-box">
+      <div class="court-head">
+        <strong>실시간 심문 채널</strong>
+        <span class="token-pill" id="tokenTxt">질문 토큰: 2 / 2</span>
+      </div>
+
+      <div class="target-row">
+        <button type="button" class="t-btn on" id="tA1" onclick="setTarget('a1')"><strong>Alex 1</strong></button>
+        <button type="button" class="t-btn" id="tA2" onclick="setTarget('a2')"><strong>Alex 2</strong></button>
+      </div>
+
+      <div class="chat-box" id="chatBox"></div>
+
+      <div class="in-row">
+        <input type="text" id="qIn" placeholder="질문할 내용을 입력하세요..." onkeydown="if(event.key==='Enter') ask()">
+        <button type="button" id="sendBtn" onclick="ask()">전송</button>
+      </div>
+
+      <div class="vote-area">
+        <h4 class="vote-title">배심원 최종 투표 (1인 1표)</h4>
+        <div class="v-card" onclick="pick('Alex 1', this)"><strong>Alex 1 이 진짜 인간이다</strong></div>
+        <div class="v-card" onclick="pick('Alex 2', this)"><strong>Alex 2 가 진짜 인간이다</strong></div>
+        <button type="button" class="v-submit" id="vBtn" onclick="submitVote()" disabled>최종 판결 제출하기</button>
+        <div class="receipt" id="receipt">
+          <strong>배심원 판결 접수 완료</strong>
+          <p id="vResult" style="margin-top:6px;"></p>
+        </div>
+      </div>
+    </div>
+    <p class="demo-note">※ 심문창과 투표는 시연용입니다. 실제 운영에는 실시간 채팅과 투표를 처리하는 서버가 필요합니다.</p>
+  </div>
+</section>
+
+<!-- 7. 상세 기획서 -->
+<section id="plan" class="s-plan">
+  <div class="wrap">
+    <h3 class="sec-title">BRB 상세 기획서</h3>
+    <p class="lead">BRB는 관객이 구경꾼을 넘어 &lsquo;판결자&rsquo;로 참여하는 이머시브 대체현실게임(ARG)입니다. 아래에는 실제로 이 게임을 운영하는 데 필요한 규칙, 단서 발동 조건, 진행 순서 등이 정리되어 있습니다.</p>
+
+    <h4 class="pl-h">1. 운영 개요</h4>
+    <div class="grid">
+      <div class="card"><small>참가자</small><strong>20명</strong><span>조사관 18 · Re:born 비밀요원 2</span></div>
+      <div class="card"><small>관리자</small><strong>5명</strong><span>아래 역할 분담 참고</span></div>
+      <div class="card"><small>라이브 NPC</small><strong>2명</strong><span>지민 셰프, 친구 도현</span></div>
+    </div>
+    <div class="tbl-wrap"><table>
+      <tr><th>관리자</th><th>맡은 일</th></tr>
+      <tr><td>총괄</td><td>오프닝 진행, 역할카드 추첨, 비밀요원 역할 접수, 최종 투표 진행</td></tr>
+      <tr><td>Alex 1 답변</td><td>심문 채널에서 배정된 Alex의 답변 (진짜 또는 AI)</td></tr>
+      <tr><td>Alex 2 답변</td><td>같은 방식으로 반대편 Alex의 답변</td></tr>
+      <tr><td>웹·비밀채널</td><td>질문 토큰 관리, 투표 집계, 비밀요원 채널 운영</td></tr>
+      <tr><td>거점 관리</td><td>레스토랑·공원을 오가며 NPC 지원, 대기 줄과 스포일러 관리</td></tr>
+    </table></div>
+
+    <h4 class="pl-h">2. 캐릭터 프로필</h4>
+    <div class="prof-grid">
+      <div class="prof"><h4>Alex</h4><span class="tag">주인공 &middot; @alex_log_11</span>
+        <p>서연의 남편이자 직장인. 2049년 11월 실종됐다.</p>
+        <p>땅콩 알레르기가 있고, 청운산에 아버지와의 추억이 있다. AI Alex는 이 둘을 모른다.</p>
+        <p class="clue"><b>단서</b> X 계정(레스토랑, 러닝, 지인 관계), 심문 답변</p></div>
+      <div class="prof"><h4>서연</h4><span class="tag">Alex의 아내 &middot; @seoyeon_s</span>
+        <p>Alex 실종 후 Re:born Lab에 복원을 의뢰했다. AI Alex와 지내다 2050년 10월 세상을 떠났다.</p>
+        <p class="clue"><b>단서</b> 실종 전단(청운산 근처), Re:born Lab 팔로우, 도현에게 선택을 남긴다는 마지막 글</p></div>
+      <div class="prof"><h4>도현</h4><span class="tag">Alex의 절친 &middot; 공원 NPC &middot; @dohyun_k</span>
+        <p>서연의 실종 전단을 리트윗했다. 매일 오후 2~4시 공원 벤치 앞에서 Alex를 기다린다.</p>
+        <p class="clue"><b>단서</b> 청운산 이야기(질문한 모두), 계약서 사본과 서연의 유서(처음 온 1명)</p></div>
+      <div class="prof"><h4>지민</h4><span class="tag">셰프 &middot; 레스토랑 NPC &middot; @jm_chef</span>
+        <p>레스토랑 '비스트로 루미에르' 셰프. X에는 주소와 셀카만 있다.</p>
+        <p class="clue"><b>단서</b> Alex의 땅콩 알레르기(구체적으로 물은 처음 2명)</p></div>
+      <div class="prof dark"><h4>Re:born Lab</h4><span class="tag">BRB 서비스 운영사 &middot; @rebornlab_kr</span>
+        <p>AI 기억·얼굴 복원 기업. 고객이 제공한 자료와 본인의 공개 기록만 학습하고, 제3자 게시물은 쓰지 않는다.</p>
+        <p>AI Alex가 가짜로 판명되면 서비스 신뢰가 무너진다. 그래서 배심원단에 비밀요원 2명을 투입했다.</p>
+        <p class="clue"><b>단서</b> Q&amp;A 공지(학습 범위), 계약서 사본(학습 데이터는 X 계정, 녹음, 사진 3장이며 건강검진 기록은 제외)</p></div>
+    </div>
+
+    <h4 class="pl-h">3. 사건 연표</h4>
+    <div class="step"><b>2049. 11</b><h4>Alex 실종</h4><p>마지막 게시물은 "잠깐 바람 좀 쐬고 올게". 이후 연락이 끊깁니다.</p></div>
+    <div class="step"><b>2050. 05 ~ 08</b><h4>서연의 수색과 의뢰</h4><p>실종 전단을 올리고, Alex가 죽었다고 확신한 서연이 Re:born Lab에 복원을 의뢰합니다.</p></div>
+    <div class="step"><b>2050. 09 ~ 10</b><h4>AI Alex와의 동거, 서연의 죽음</h4><p>AI Alex가 서연과 함께 지냅니다. 서연은 "너인 듯 아닌 듯한 사람과 더는 살 수 없다"는 유서를 도현에게 남기고 세상을 떠납니다.</p></div>
+    <div class="step"><b>현재</b><h4>진짜 Alex 귀환</h4><p>실종됐던 진짜 Alex가 청운산에서 구조되어 돌아옵니다. 두 사람 모두 자신이 진짜라고 주장하고, 이를 증명할 서연은 없습니다.</p></div>
+
+    <h4 class="pl-h">4. 승리 조건과 규칙</h4>
+    <ul class="pl">
+      <li><b>조사관 승리:</b> 진짜 Alex가 과반(11표 이상)을 얻습니다.</li>
+      <li><b>비밀요원 승리:</b> AI Alex가 11표 이상을 얻거나, 10:10 동률이 됩니다. 승리하면 특별 보상이 있습니다.</li>
+      <li>투표는 1인 1표이며 비밀요원도 투표합니다. 질문 토큰은 1인 2개이고, 답변은 서로 공유할 수 있습니다.</li>
+      <li>Alex 1과 Alex 2 중 누가 진짜인지는 세션마다 관리자가 무작위로 정합니다. 순서만 보고 맞힐 수 없게 하기 위함입니다.</li>
+      <li>진짜 Alex가 구조된 장소(청운산)는 세계관 설명서에 공개합니다.</li>
+    </ul>
+
+    <h4 class="pl-h">5. 스토리보드</h4>
+    <div class="step"><b>00:00<br>오프닝 15분</b><h4>메인홀 집결</h4><p>설명서와 질문 토큰을 받고 역할카드를 뽑습니다. 비밀요원은 총괄 관리자에게 역할을 알리고, 관리자는 두 요원을 비밀 채널에 초대합니다.</p></div>
+    <div class="step"><b>00:15<br>조사 70분</b><h4>X 분석과 거점 이동</h4><p>X 계정 4개에서 단서를 찾고 도보 5~10분 거리의 레스토랑과 공원으로 이동해 NPC를 직접 만납니다.</p></div>
+    <div class="step"><b>01:25<br>심문 20분</b><h4>메인홀 실시간 심문</h4><p>웹사이트로 Alex 1·2에게 질문하고, 답변은 메인홀 스크린에 공개됩니다.</p></div>
+    <div class="step"><b>01:45<br>투표 15분</b><h4>토론, 투표, 엔딩</h4><p>자유 토론에서 비밀요원의 여론전이 벌어집니다. 투표 뒤 진짜 Alex와 승리 진영을 공개합니다.</p></div>
+
+    <h4 class="pl-h">6. 단서 설계</h4>
+    <p class="lead">AI는 Alex 본인의 공개 기록만 학습했습니다. 그래서 사람을 직접 만나야만 얻는 정보가 진짜와 가짜를 가릅니다.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>단서</th><th>얻는 곳</th><th>진짜 Alex</th><th>AI Alex</th></tr>
+      <tr><td>땅콩 알레르기</td><td>지민 셰프 (선착순 2명)</td><td>정확히 답함</td><td>데이터에 없어 모르거나 오답</td></tr>
+      <tr><td>청운산은 아버지와의 추억의 장소</td><td>도현 (질문한 모두)</td><td>이유를 답함</td><td>이유를 모름</td></tr>
+      <tr><td>AI 학습 데이터 목록</td><td>계약서 사본 (도현, 선착순 1명)</td><td>해당 없음</td><td>건강검진 기록 미포함이 확인됨</td></tr>
+    </table></div>
+    <p class="lead">비밀요원의 1회 힌트로 한 가지가 막혀도 나머지 한 가지로 가려지는 이중 검증 구조입니다.</p>
+
+    <h4 class="pl-h">7. NPC 단서 발동 조건</h4>
+    <div class="npc">
+      <div class="npc-c">
+        <h4>지민 셰프 · 레스토랑</h4>
+        <dl>
+          <dt>배치</dt><dd>입구 또는 지정 테이블, 셰프복. 자부심 강한 바쁜 요리사.</dd>
+          <dt>발동 조건</dt><dd>"Alex 아세요?" 같은 질문에는 "손님이 많아서 기억이 안 나네요"라며 피합니다. X 게시물이나 특별 코스를 언급하며 구체적으로 물을 때만 단서를 줍니다.</dd>
+          <dt>제한</dt><dd>먼저 구체적으로 물은 개인 2명까지만 답합니다. 이후에는 "벌써 많이 말씀드렸어요. 다른 조사관님께 물어보세요"라고 합니다.</dd>
+          <dt>핵심 대사</dt><dd class="say">"코스에 견과류 소스가 들어가는데, 주문 전에 심한 땅콩 알레르기가 있다고 미리 말씀하셨어요. 그래서 소스를 싹 바꿨죠. 하마터면 응급실 가실 뻔했어요."</dd>
+        </dl>
+      </div>
+      <div class="npc-c dark">
+        <h4>도현 · 공원</h4>
+        <dl>
+          <dt>배치</dt><dd>벤치 근처에서 스트레칭하거나 쉬는 운동복 차림. 절친을 잃고 경계하다가 진심이 느껴지면 마음을 엽니다.</dd>
+          <dt>발동 조건</dt><dd>"Alex의 배심원(조사원)"임을 밝히고 Alex나 서연에 대해 물으면 됩니다. 별도 암호는 없습니다.</dd>
+          <dt>제공물</dt><dd>청운산 이야기는 질문한 모두에게 합니다. 계약서 사본과 서연의 유서는 처음 온 1명에게만 주며, 비밀요원이 받았다면 없애도 됩니다.</dd>
+          <dt>핵심 대사</dt><dd class="say">"정말 돌아온 게 맞습니까? 어디서 발견됐답니까?" (참가자가 답하면) "청운산이요? 아버지와의 추억으로 가끔 가던 곳이긴 했습니다… 이건 서연 씨가 떠나기 직전에 맡기고 간 겁니다."</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="lead">유서 요지: 기술로 되살려도 같지 않았고, 이별조차 못한 채 '너인 듯 아닌 듯한 사람'과는 더 살 수 없다는 내용.</p>
+
+    <h4 class="pl-h">8. 비밀요원 운영</h4>
+    <ul class="pl">
+      <li><b>목표:</b> 최종 투표에서 AI Alex가 진짜로 판결받게 여론을 이끕니다.</li>
+      <li><b>사전 기밀:</b> AI 모델에 Alex의 데이터 2가지가 빠져 있고, 각각 레스토랑과 공원에서 얻을 수 있다는 것을 압니다. 심문 때 다른 배심원이 이 질문을 못 하게 화제를 돌립니다.</li>
+      <li><b>긴급 개입권(1회):</b> 두 요원이 상의해 비밀 채널로 AI Alex에게 한 줄 힌트를 보냅니다. 예: "Alex는 ○○ 알레르기가 있다."</li>
+      <li><b>진행 절차:</b> 역할 추첨 → 총괄 관리자에게 역할 공개 → 웹·비밀채널 관리자가 두 요원을 비밀 채널에 초대합니다.</li>
+    </ul>
+
+    <h4 class="pl-h">9. 심문 운영</h4>
+    <ul class="pl">
+      <li>최대 40개의 질문이 20분 안에 오갑니다. 답변자는 Alex당 1명이고, 질문은 대기열 순서대로 처리합니다.</li>
+      <li><b>진짜 Alex 답변:</b> 모든 질문에 본인의 기억대로 정확히 답합니다.</li>
+      <li><b>AI Alex 답변:</b> X와 학습 데이터에 있는 내용은 정확히 답하고, 없는 내용은 "기억이 흐릿하다"거나 오답(예: 갑각류)으로 답합니다. 비밀요원의 힌트를 받은 1건만 정답으로 답합니다.</li>
+    </ul>
+
+  </div>
+</section>
+
+<script>
+  window.addEventListener('scroll', function() {
+    var h = document.documentElement;
+    if (h.scrollHeight > h.clientHeight) {
+      document.getElementById('bar').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+    }
+  });
+
+  var U = {
+    alex_log_11: {
+      n: 'Alex', v: 1, e: 'A', c: 'linear-gradient(135deg,#1d9bf0,#0f4c81)',
+      bio: '일상 기록용 계정. 사랑하는 서연이와 함께',
+      fg: ['seoyeon_s', 'jm_chef', 'dohyun_k', 'tech_minsu'], fr: 128,
+      t: [
+        ['2049. 11. 03', '머리가 좀 복잡해서 잠깐 바람 좀 쐬고 올게ㅎ 금방 다녀옴!', null, null, [41,12,30,'1.2K']],
+        ['2049. 10. 11', '도현이(@dohyun_k) 꾐에 넘어가서 러닝 입문... 시작하자마자 10분 만에 퍼짐ㅋㅋ 그래도 뛰고 나니까 개운하네!', null, null, [6,0,15,98]],
+        ['2049. 08. 24', '인생 최고의 레스토랑ㅎㅎ 나만을 위해 특별 코스 짜주신 지민 셰프님(@jm_chef)의 세심함이 아니었다면 오늘 진짜 큰일 날 뻔했습니다. 감사합니다!', '비스트로 루미에르 (Bistro Lumiere)', null, [4,1,19,112]],
+        ['2049. 06. 18', '서연이가 선물해 준 필름 카메라로 첫 롤 현상 완료! 색감 미쳤다 진짜 아껴 써야지', null, '[사진] 노을 지는 한강 (필름 사진)', [5,2,22,140]],
+        ['2049. 05. 02', '야근 끝... 동기 민수(@tech_minsu)랑 편의점 컵라면 먹는데 이게 행복인가 싶다ㅋㅋ', null, null, [2,0,9,64]],
+        ['2049. 03. 15', '오늘부터 X 시작! 서연이랑 결혼한 기념으로 소소한 일상 기록해보려고 함ㅎㅎ @seoyeon_s 잘 살아보자!', null, null, [3,1,14,89]]
+      ]
+    },
+    seoyeon_s: {
+      n: '이서연', e: 'S', c: 'linear-gradient(135deg,#f472b6,#831843)',
+      bio: '기록하고 기억하는 사람',
+      fg: ['alex_log_11', 'dohyun_k', 'rebornlab_kr'], fr: 94,
+      t: [
+        ['2050. 10. 12', '넌 어디에도 없구나. 이제 난 너무 지쳤어. 우리가 같이 걷던 그 공원, 네 친구 도현이에게 내 마지막 선택을 남겨둘게. 미안하고 사랑해.', null, null, [58,40,102,'8.4K']],
+        ['2050. 09. 01', '기술이 너를 데려다줄 수 있다면, 그게 껍데기뿐이라 해도 상관없어. 다시 한번만 너를 만날 수 있을까?', null, null, [14,3,61,2300]],
+        ['2050. 08. 15', '시스템 알림: @rebornlab_kr 계정을 팔로우했습니다', null, null, [0,0,0,0], 'sys'],
+        ['2050. 06. 20', '오늘도 현관문 잠금장치 풀고 불 켜놓고 잔다... 혹시라도 새벽에 네가 아무 일 없었다는 듯 돌아올까 봐.', null, null, [19,4,87,3100]],
+        ['2050. 05. 10', '[실종자를 찾습니다] 남편 Alex가 며칠째 연락이 닿지 않습니다. 마지막 목격 장소는 청운산 근처입니다.', null, '[긴급] 실종 전단 (최종 목격: 청운산 근처)', [132,980,410,'52K'], 'alert'],
+        ['2050. 03. 15', '결혼 1주년. 대학로 마로니에 공원에서 처음 만났던 그날이 떠오르는 하루.', null, null, [7,1,34,150]],
+        ['2049. 06. 10', '널 위한 깜짝 선물, 너 옛날부터 이런 감성 좋아했잖아? 얼른 퇴근하고 와!', null, '[사진] 리본이 묶인 빈티지 필름 카메라', [2,0,18,75]]
+      ]
+    },
+    dohyun_k: {
+      n: '도현', e: 'D', c: 'linear-gradient(135deg,#10b981,#064e3b)',
+      bio: '', fg: ['seoyeon_s', 'alex_log_11'], fr: 42,
+      t: [
+        ['2050. 11. 28', '오늘도 어김없이 오운완. 네가 돌아올 때까지 매일 오후 2시~4시, 우리가 뛰던 그 공원 벤치 앞에서 기다리고 있을게.', '한울공원', null, [9,2,48,1900]],
+        ['2050. 07. 19', '너 없이 혼자 나오는 러닝, 너무 허전하다. 장난 그만 치고 빨리 돌아와라, Alex.', null, null, [11,1,52,1400]],
+        ['2050. 05. 11', '제 친구입니다. 보신 분은 꼭 연락 부탁드립니다.', null, '[리트윗] @seoyeon_s 실종 전단', [20,300,150,'20K'], 'alert'],
+        ['2049. 10. 11', 'Alex 드디어 러닝 입문 성공ㅋㅋㅋ 체력 저질이라 중간에 앓는 소리 내긴 했지만 첫날치곤 선방했다.', '한울공원 트랙', '[기록] 러닝 인증 (1.6km / 10:12)', [6,0,25,180]]
+      ]
+    },
+    jm_chef: {
+      n: '지민 셰프', e: 'J', c: 'linear-gradient(135deg,#f59e0b,#78350f)',
+      bio: '', fg: [], fr: 85,
+      t: [
+        ['2049. 08. 01', '비스트로 루미에르 (Bistro Lumiere)\n주소: 서울특별시 성동구 서울숲2길 24, 1층', '비스트로 루미에르', null, [2,5,31,420]]
+      ]
+    },
+    tech_minsu: { n: '민수', e: 'M', c: 'linear-gradient(135deg,#6366f1,#312e81)', bio: '', fg: [], fr: 19, t: [] },
+    rebornlab_kr: {
+      n: 'REBORN LAB 리본랩', v: 1, e: 'R', c: 'linear-gradient(135deg,#475569,#7c3aed)',
+      bio: 'AI 기억·얼굴 복원 서비스 | 그리운 사람을, 다시 만나다', fg: [], fr: 2300,
+      t: [
+        ['2050. 08. 10', '그리운 사람을 다시 만나보세요. 리본랩의 AI 기억 복원은 소중한 분의 말투, 목소리, 추억을 다시 이어드립니다.', null, '[공식] REBORN LAB 안내', [23,41,310,'18K']],
+        ['2050. 07. 29', 'Q&A 2. 어떤 자료들을 사용할 수 있나요?', null, null, [6,2,48,3900], '', ['고인의 SNS 계정, 메시지 기록, 녹음 등을 통해 기억을 복원하며, 사진·동영상으로 얼굴 복원을 진행합니다.']],
+        ['2050. 07. 22', 'Q&A 1. 기억 복원 범위가 궁금합니다!', null, null, [9,3,62,5200], '', ['복원은 고객이 제공한 자료와 고객 본인의 공개 기록만 사용합니다. 제3자 게시물은 사용하지 않습니다.']]
+      ]
+    }
+  };
+
+  var ROOTS = [['alex_log_11','Alex'],['seoyeon_s','서연(아내)'],['dohyun_k','도현(친구)'],['jm_chef','지민(셰프)']];
+  var stack = [{k:'p', h:'alex_log_11'}];
+
+  function link(s) {
+    return s.replace(/@(\w+)/g, function(m, h) { return U[h] ? '<a class="mn" data-h="'+h+'">'+m+'</a>' : m; });
+  }
+  function followersOf(h) {
+    var r = []; for (var k in U) if (U[k].fg.indexOf(h) > -1) r.push(k); return r;
+  }
+  function renderX() {
+    var s = stack[stack.length - 1], u = U[s.h], v = document.getElementById('view'), top = document.getElementById('top');
+    var back = stack.length > 1 ? '<button class="back" data-back="1">&larr;</button>' : '';
+    if (s.k === 'p') {
+      top.innerHTML = back + '<div><b>' + u.n + '</b><small>' + u.t.length + ' 게시물</small></div>';
+      var html = '<div class="banner" style="background:' + u.c + '"></div><div class="pi"><div class="av">' + u.e + '</div><div class="nm">' + u.n + (u.v ? ' <span class="v">[인증]</span>' : '') + '</div><div class="hd">@' + s.h + '</div><div class="bio">' + link(u.bio) + '</div><div class="st"><span data-l="fg"><b>' + u.fg.length + '</b> 팔로잉</span><span data-l="fr"><b>' + u.fr + '</b> 팔로워</span></div></div>';
+      html += u.t.map(function(t) {
+        if (t[5] === 'sys') return '<div class="sys">[알림] ' + t[0] + ' &middot; ' + link(t[1]) + '</div>';
+        var md = t[3] ? '<div class="media' + (t[5]==='alert'?' alert':'') + '">' + t[3] + '</div>' : '';
+        var rp = (t[6] || []).map(function(x) { return '<div class="rep"><b>' + u.n + '</b>: ' + x + '</div>'; }).join('');
+        return '<div class="tw"><div class="ta" data-h="' + s.h + '">' + u.e + '</div><div class="tb"><div class="th"><span class="n">' + u.n + '</span><span class="m">@' + s.h + ' &middot; ' + t[0] + '</span></div><div class="tt">' + link(t[1]) + '</div>' + (t[2] ? '<div class="loc">' + t[2] + '</div>' : '') + md + '<div class="act"><span>댓글 ' + t[4][0] + '</span><span>공유 ' + t[4][1] + '</span><span>좋아요 ' + t[4][2] + '</span><span>조회 ' + t[4][3] + '</span></div>' + rp + '</div></div>';
+      }).join('') + '<div class="note">더 이상 게시물이 없습니다</div>';
+      v.innerHTML = html;
+    } else {
+      var arr = s.k === 'fg' ? u.fg : followersOf(s.h);
+      top.innerHTML = back + '<div><b>' + u.n + '</b><small>' + (s.k === 'fg' ? '팔로잉' : '팔로워') + '</small></div>';
+      v.innerHTML = arr.length ? arr.map(function(h) {
+        var x = U[h];
+        return '<div class="ur" data-h="' + h + '"><div class="ta">' + x.e + '</div><div><b>' + x.n + '</b><div class="hd">@' + h + '</div></div></div>';
+      }).join('') : '<div class="note">목록이 비어 있습니다</div>';
+    }
+    v.scrollTop = 0;
+    var root = stack[0].h;
+    document.getElementById('tabs').innerHTML = ROOTS.map(function(r) {
+      return '<button class="tab' + (r[0] === root ? ' on' : '') + '" data-root="' + r[0] + '">' + r[1] + '</button>';
+    }).join('');
+  }
+  document.getElementById('xPhone').addEventListener('click', function(e) {
+    var t = e.target, x;
+    if (x = t.closest('[data-root]')) { stack = [{k:'p', h:x.dataset.root}]; renderX(); return; }
+    if (t.closest('[data-back]')) { stack.pop(); renderX(); return; }
+    if (x = t.closest('[data-l]')) { stack.push({k:x.dataset.l, h:stack[stack.length-1].h}); renderX(); return; }
+    if (x = t.closest('[data-h]')) { stack.push({k:'p', h:x.dataset.h}); renderX(); }
+  });
+  renderX();
+
+  var tokens = 2, target = 'a1', picked = null, voted = false;
+  var chats = {
+    a1: [{type:'sys', text:'Alex 1 과의 심문 채널이 연결되었습니다.'}],
+    a2: [{type:'sys', text:'Alex 2 와의 심문 채널이 연결되었습니다.'}]
+  };
+  var replies = {
+    a1: {
+      def: "서연이가 떠났다는 게 아직도 안 믿겨... 난 청운산에서 길을 잃었다가 구조돼서 돌아왔을 뿐이야. 저 사람이 왜 내 행세를 하는지 모르겠어.",
+      kw: [
+        {k:["알레르기","땅콩","체질","레스토랑","루미에르","셰프","지민","음식"], r:"땅콩이요. 냄새만 맡아도 두드러기가 올라와서, 지민 셰프님이 코스 소스를 싹 바꿔주셨어요."},
+        {k:["산","청운","구조","실종"], r:"청운산은 아버지와 자주 오르던 곳이에요. 거기서 길을 잃었다가 구조됐어요."},
+        {k:["공원","한울","러닝","도현"], r:"도현이가 뛰자고 끌고 나가서 10분 만에 퍼졌었지. 한울공원 트랙 돌던 게 엊그제 같은데..."},
+        {k:["리본","reborn","복원","ai"], r:"나는 Re:born Lab에서 만들어진 적이 없어! 난 살아있는 인간이야."}
+      ]
+    },
+    a2: {
+      def: "데이터로 재구성된 기억과 실제 기억은 다릅니다. 저쪽은 공개된 기록만 읊고 있을 뿐이에요.",
+      kw: [
+        {k:["알레르기","땅콩","체질","레스토랑","루미에르","셰프","지민","음식"], r:"알레르기요? 갑각류였던 걸로 기억합니다. 그날은 체한 것 같기도 하고... 기록이 흐릿하네요."},
+        {k:["산","청운","구조","실종"], r:"산에 간 건 맞는데 이유는 기억이 잘 안 납니다. 실종 후유증일 거예요."},
+        {k:["공원","한울","러닝","도현"], r:"도현이와 한울공원에서 뛰던 건 기억합니다. X에 남겨둔 그대로예요."},
+        {k:["리본","reborn","복원","ai"], r:"서연이가 절 그리워해 Re:born Lab을 찾아간 건 사실입니다. 하지만 복원된 건 저쪽입니다."}
+      ]
+    }
+  };
+  function renderChat() {
+    var box = document.getElementById('chatBox');
+    box.innerHTML = chats[target].map(function(m) {
+      return '<div class="msg ' + m.type + '">' + m.text + '</div>';
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+  function setTarget(t) {
+    target = t;
+    document.getElementById('tA1').classList.toggle('on', t === 'a1');
+    document.getElementById('tA2').classList.toggle('on', t === 'a2');
+    renderChat();
+  }
+  function ask() {
+    if (tokens <= 0) return;
+    var inp = document.getElementById('qIn'), q = inp.value.trim();
+    if (!q) return;
+    tokens--;
+    document.getElementById('tokenTxt').textContent = '질문 토큰: ' + tokens + ' / 2';
+    chats[target].push({type:'me', text:q});
+    inp.value = '';
+    renderChat();
+    if (tokens === 0) {
+      inp.disabled = true;
+      inp.placeholder = '질문 토큰 2개를 모두 사용했습니다.';
+      document.getElementById('sendBtn').disabled = true;
+    }
+    var snap = target;
+    setTimeout(function() {
+      var d = replies[snap], ans = d.def;
+      for (var i = 0; i < d.kw.length; i++) {
+        for (var j = 0; j < d.kw[i].k.length; j++) {
+          if (q.indexOf(d.kw[i].k[j]) > -1) { ans = d.kw[i].r; break; }
+        }
+      }
+      chats[snap].push({type:'bot', text:(snap==='a1'?'[Alex 1] ':'[Alex 2] ') + ans});
+      if (target === snap) renderChat();
+    }, 600);
+  }
+  function pick(name, el) {
+    if (voted) return;
+    picked = name;
+    document.querySelectorAll('.v-card').forEach(function(c) { c.classList.remove('sel'); });
+    el.classList.add('sel');
+    document.getElementById('vBtn').disabled = false;
+  }
+  function submitVote() {
+    if (!picked || voted) return;
+    voted = true;
+    document.getElementById('vBtn').style.display = 'none';
+    document.getElementById('vResult').innerHTML = '당신은 <strong>' + picked + '</strong> 을(를) 진짜 인간으로 선택했습니다.';
+    document.getElementById('receipt').style.display = 'block';
+  }
+  renderChat();
+</script>
+</body>
+</html>
